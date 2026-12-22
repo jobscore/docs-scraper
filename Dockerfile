@@ -1,4 +1,4 @@
-FROM python:3.10.8-slim-bullseye
+FROM python:3.10-slim-bookworm
 
 ENV LC_ALL C.UTF-8
 ENV LANG C.UTF-8
@@ -18,6 +18,6 @@ RUN pip install -U pip && pip install pipenv --no-cache-dir
 COPY Pipfile Pipfile
 COPY Pipfile.lock Pipfile.lock
 
-RUN pipenv install
+RUN pipenv install --ignore-pipfile
 
 COPY . .
